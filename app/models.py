@@ -13,6 +13,12 @@ class DocumentRecord:
 
 
 @dataclass(frozen=True)
+class SkippedFile:
+    file_name: str
+    reason: str
+
+
+@dataclass(frozen=True)
 class ChunkRecord:
 
     chunk_id: str
@@ -26,8 +32,7 @@ class ChunkRecord:
 
 @dataclass(frozen=True)
 class RankedChunk:
-    """A chunk together with its relevance score."""
-
+    
     chunk: ChunkRecord
     score: float
 
