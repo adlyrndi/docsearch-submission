@@ -17,7 +17,6 @@ WHITESPACE_PATTERN = re.compile(r"\s+")
 
 
 class Chunker:
-    """Split source text into readable, overlapping chunks with offsets."""
 
     def __init__(
         self,
@@ -36,7 +35,6 @@ class Chunker:
         self.overlap_characters = overlap_characters
 
     def chunk(self, source_text: str) -> list[Chunk]:
-        """Return chunks whose offsets refer to the original source text."""
         if not source_text:
             return []
 
