@@ -1,11 +1,3 @@
-# DocSearch Lite
-
-Offline document search service for the Aether AI Software Engineer take-home assignment.
-
-## Current status
-
-Project scaffold only. The FastAPI application is intentionally empty at this milestone.
-
 ## Run
 
 ~~~bash
