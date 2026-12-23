@@ -123,6 +123,16 @@ Captured local response:
 {"error":{"code":"EMPTY_QUERY","message":"Query must contain at least one searchable token."}}
 ~~~
 
+## Screenshot evidence
+
+Capture these screenshots locally after starting the Docker service:
+
+- `evidence/01-tests-passed.png` — terminal showing the test result.
+- `evidence/02-swagger-docs.png` — Swagger UI at `/docs`.
+- `evidence/03-search-result.png` — successful ingest/search response.
+
+Screenshots are supporting evidence; the commands and outputs above remain the reproducible source of truth.
+
 ## Offline evidence
 
 Docker runtime evidence should be captured locally before submission with the Docker daemon running. Dependency installation during image build is allowed by the assignment; application runtime must not call external services.

@@ -61,6 +61,15 @@ def test_api_supports_ingest_search_document_and_health(
     }
 
 
+def test_api_exposes_swagger_documentation(tmp_path: Path) -> None:
+    client = create_test_client(tmp_path)
+
+    response = client.get("/docs")
+
+    assert response.status_code == 200
+    assert "DocSearch Lite" in response.text
+
+
 def test_api_returns_consistent_errors(tmp_path: Path) -> None:
     client = create_test_client(tmp_path)
 
