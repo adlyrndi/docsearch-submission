@@ -1,0 +1,5 @@
+# Search Ranking
+
+BM25 gives more weight to terms that occur in a relevant chunk but are uncommon across the indexed corpus.
+
+A relevance method should return useful results for a multi-word query and should be easier to explain than a simple substring match.

@@ -1,0 +1,5 @@
+# Offline First Search
+
+DocSearch Lite processes search requests inside the local service. Runtime search does not need a cloud API, a hosted model, or an internet connection.
+
+The local index stores token postings and chunk metadata so a query can be ranked without reading the original files again.

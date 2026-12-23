@@ -1,0 +1,5 @@
+# Pengindeksan Teks
+
+Pengindeksan teks menyimpan hubungan antara token dan chunk dokumen yang mengandung token tersebut.
+
+Dengan index lokal, pencarian dokumen dapat dilakukan tanpa mengirimkan isi dokumen ke layanan eksternal.
