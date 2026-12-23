@@ -25,6 +25,14 @@ class ChunkRecord:
 
 
 @dataclass(frozen=True)
+class RankedChunk:
+    """A chunk together with its relevance score."""
+
+    chunk: ChunkRecord
+    score: float
+
+
+@dataclass(frozen=True)
 class IndexSnapshot:
 
     documents: Mapping[str, DocumentRecord]
