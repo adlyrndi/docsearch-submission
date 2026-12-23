@@ -10,7 +10,9 @@ def test_empty_text_returns_no_chunks() -> None:
 def test_short_text_keeps_exact_source_range() -> None:
     source_text = "This is a short document."
 
-    chunks = Chunker(max_characters=100).chunk(source_text)
+    chunks = Chunker(max_characters=100, overlap_characters=20).chunk(
+        source_text
+    )
 
     assert len(chunks) == 1
     assert chunks[0].text == source_text
@@ -21,7 +23,9 @@ def test_short_text_keeps_exact_source_range() -> None:
 def test_paragraphs_are_split_when_they_fit() -> None:
     source_text = "First paragraph.\n\nSecond paragraph."
 
-    chunks = Chunker(max_characters=100).chunk(source_text)
+    chunks = Chunker(max_characters=100, overlap_characters=20).chunk(
+        source_text
+    )
 
     assert [chunk.text for chunk in chunks] == [
         "First paragraph.",
@@ -82,7 +86,9 @@ def test_text_without_boundaries_uses_hard_cut() -> None:
 def test_crlf_text_preserves_source_offsets() -> None:
     source_text = "First paragraph.\r\n\r\nSecond paragraph."
 
-    chunks = Chunker(max_characters=100).chunk(source_text)
+    chunks = Chunker(max_characters=100, overlap_characters=20).chunk(
+        source_text
+    )
 
     assert [source_text[chunk.char_start:chunk.char_end] for chunk in chunks] == [
         "First paragraph.",

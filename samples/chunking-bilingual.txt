@@ -1,0 +1,5 @@
+# Chunking Bilingual
+
+Chunking membagi dokumen panjang menjadi bagian yang lebih kecil dengan overlap untuk menjaga konteks.
+
+Pencarian bilingual dapat menangani teks English dan Bahasa Indonesia dengan normalisasi huruf dan punctuation yang konsisten.

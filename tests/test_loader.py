@@ -10,15 +10,11 @@ from app.loader import DocumentLoader
 def test_loader_reads_supported_files_and_reports_unsupported_files(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "notes.md").write_text(
+    (tmp_path / "notes.txt").write_text(
         "Offline document search.",
         encoding="utf-8",
     )
-    (tmp_path / "notes.txt").write_text(
-        "Pencarian dokumen lokal.",
-        encoding="utf-8",
-    )
-    (tmp_path / "ignored.csv").write_text(
+    (tmp_path / "ignored.md").write_text(
         "This file is not supported.",
         encoding="utf-8",
     )
@@ -27,27 +23,25 @@ def test_loader_reads_supported_files_and_reports_unsupported_files(
     documents, skipped_files = loader.load_folder(".")
 
     assert [document.file_name for document in documents] == [
-        "notes.md",
         "notes.txt",
     ]
     assert [document.source_text for document in documents] == [
         "Offline document search.",
-        "Pencarian dokumen lokal.",
     ]
-    assert skipped_files[0].file_name == "ignored.csv"
+    assert skipped_files[0].file_name == "ignored.md"
     assert skipped_files[0].reason == "unsupported_extension"
 
 
 def test_loader_creates_stable_id_from_relative_file_path(
     tmp_path: Path,
 ) -> None:
-    (tmp_path / "notes.md").write_text("Document text.", encoding="utf-8")
+    (tmp_path / "notes.txt").write_text("Document text.", encoding="utf-8")
     loader = DocumentLoader(tmp_path)
 
     documents, _ = loader.load_folder(".")
 
     expected_document_id = hashlib.sha256(
-        "notes.md".encode("utf-8")
+        "notes.txt".encode("utf-8")
     ).hexdigest()
     assert documents[0].document_id == expected_document_id
 
@@ -84,8 +78,8 @@ def test_loader_rejects_invalid_folders(
     ("file_name", "file_bytes", "expected_code"),
     [
         ("large.txt", b"x" * 11, "FILE_TOO_LARGE"),
-        ("binary.txt", b"text\x00binary", "BINARY_FILE"),
-        ("invalid.txt", b"\xff\xfe", "INVALID_TEXT_ENCODING"),
+        ("binary.txt", b"x\x00bin", "BINARY_FILE"),
+        ("invalid.txt", b"\xff", "INVALID_TEXT_ENCODING"),
     ],
 )
 def test_loader_rejects_invalid_supported_files(

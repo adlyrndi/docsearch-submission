@@ -11,12 +11,12 @@ def build_test_index() -> IndexSnapshot:
     documents = [
         DocumentRecord(
             document_id="document-rare",
-            file_name="rare.md",
+            file_name="rare.txt",
             source_text="Rare retrieval term appears here.",
         ),
         DocumentRecord(
             document_id="document-common",
-            file_name="common.md",
+            file_name="common.txt",
             source_text="Common words appear in this document.",
         ),
         DocumentRecord(

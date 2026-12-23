@@ -8,7 +8,7 @@ def build_test_index() -> IndexSnapshot:
     documents = [
         DocumentRecord(
             document_id="document-english",
-            file_name="english.md",
+            file_name="english.txt",
             source_text="Offline search uses a local index.",
         ),
         DocumentRecord(

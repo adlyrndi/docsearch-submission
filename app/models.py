@@ -10,10 +10,13 @@ class DocumentRecord:
     document_id: str
     file_name: str
     source_text: str
+    size_bytes: int = 0
+    char_count: int = 0
 
 
 @dataclass(frozen=True)
 class SkippedFile:
+
     file_name: str
     reason: str
 
@@ -32,7 +35,7 @@ class ChunkRecord:
 
 @dataclass(frozen=True)
 class RankedChunk:
-    
+
     chunk: ChunkRecord
     score: float
 
@@ -57,3 +60,11 @@ class IndexSnapshot:
             total_chunks=0,
             average_chunk_length=0.0,
         )
+
+
+@dataclass(frozen=True)
+class IngestResult:
+
+    documents_indexed: int
+    chunks_indexed: int
+    skipped_files: tuple[SkippedFile, ...]

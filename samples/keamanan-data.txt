@@ -1,0 +1,5 @@
+# Keamanan Data
+
+Service harus memvalidasi path, membatasi ukuran file, dan tidak menyimpan secret di repository.
+
+Dokumen contoh tidak menggunakan nama asli, alamat, nomor identitas, atau data pribadi lain.

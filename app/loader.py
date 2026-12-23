@@ -9,7 +9,7 @@ from app.models import DocumentRecord, SkippedFile
 
 class DocumentLoader:
 
-    SUPPORTED_EXTENSIONS = frozenset({".txt", ".md"})
+    SUPPORTED_EXTENSIONS = frozenset({".txt"})
 
     def __init__(
         self,
@@ -163,4 +163,6 @@ class DocumentLoader:
             document_id=document_id,
             file_name=display_file_name,
             source_text=source_text,
+            size_bytes=file_size_bytes,
+            char_count=len(source_text),
         )
